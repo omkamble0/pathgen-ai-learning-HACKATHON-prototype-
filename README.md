@@ -167,5 +167,5 @@ This project is licensed under the **MIT License** — feel free to use, modify,
 ---
 
 <p align="center">
-  Built with ⚡ by <strong>Om Kamble</strong> for the Hackathon & Tech Communities.
+  ⚡ by <strong>Om Kamble</strong> for the Hackathon & Tech Communities.
 </p>
