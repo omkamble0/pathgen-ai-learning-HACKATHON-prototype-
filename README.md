@@ -1,4 +1,4 @@
-# ⚡ PathGen AI — Personalized Engineering Learning Paths
+# ⚡ PathGen AI — Personalized Learning Path generator
 
 > **An AI-native EdTech engineering platform that synthesizes prerequisite-grounded learning roadmaps, conducts simulated Staff-Engineer technical mock interviews, and audits job readiness.**
 
@@ -36,21 +36,13 @@ Learners can seamlessly shift mental models for any engineering topic:
 * **Staff Engineer Lens:** Production failure modes, scale bottlenecks, CAP theorem trade-offs, and observability.
 * **15-Sec TL;DR:** High-density summary cards designed for rapid interview recall.
 
-### 3. 🎯 AI Technical Mock Interviewer (`AiInterviewCoach.js`)
-* Generates scenario-based L5/L6 architectural interview questions tailored to the active lesson.
-* Evaluates candidate responses with a **1–10 technical score**, a formal hiring verdict (*Strong Hire / Hire / Lean No Hire*), identified architectural gaps, and a Staff-Engineer benchmark model answer.
-
-### 4. 🛡️ Job Readiness Competency Audit (`AiReadinessAuditModal.vue`)
-* Accessible directly from any roadmap via the **"🛡️ Audit Job Readiness"** trigger.
-* Computes real-time market hireability scores, validates completed competencies against industry standards (RFCs, NIST, OWASP), highlights blind spots, and suggests the single highest-leverage next module to study.
-
-### 5. 🔬 The Forge — 3-Tier Cognitive Gates (`ModuleView.vue`)
+### 3. 🔬 The Forge — 3-Tier Cognitive Gates (`ModuleView.vue`)
 Every concept is reinforced through a 3-stage validation pipeline:
 1. **Gate 01 — Concept Intel:** Theory, learning objectives, common misconceptions, and verified references.
 2. **Gate 02 — Interactive Lab (The Forge):** Browser-native interactive simulations and code challenges.
 3. **Gate 03 — Mastery Validation:** Cognitive adaptive quizzes and knowledge verification.
 
-### 6. 🔒 100% Offline-First Resilience (Zero-Config)
+### 4. 🔒 100% Offline-First Resilience (Zero-Config)
 * In hackathons, presentations, or interview demos, external API keys can run out of quota or fail.
 * All PathGen AI services feature dual-mode execution: they use the **Google Gemini API** when a key is present, and seamlessly fall back to **grounded heuristic models** when offline. Zero blank screens, zero broken states.
 
