@@ -20,9 +20,10 @@
             class="message"
             :class="msg.isUser ? 'user' : 'bot'"
           >
-            <div class="bubble">
+            <div class="bubble" v-if="msg.isUser">
               {{ msg.text }}
             </div>
+            <div class="bubble markdown-body" v-else v-html="msg.text"></div>
             <span class="time">{{ msg.time }}</span>
           </div>
           
@@ -54,6 +55,8 @@
 
 <script setup>
 import { ref, nextTick } from 'vue'
+import { marked } from 'marked'
+import { getAiResponse } from '../services/aiMentorService.js'
 
 const isOpen = ref(false)
 const newMessage = ref('')
@@ -73,39 +76,41 @@ const scrollToBottom = () => {
   })
 }
 
-// SUPPORTIVE RESPONSES
-const generateResponse = (text) => {
-  const lower = text.toLowerCase()
-  if (lower.includes('hello') || lower.includes('hi')) return "Hi! Ready to crush some code today? 🚀"
-  if (lower.includes('python')) return "Python is awesome! 🐍 Don't worry if it gets tricky, just take it one step at a time. Try the 'Basics' module!"
-  if (lower.includes('stuck') || lower.includes('hard')) return "Take a deep breath! 🧠 Programming is hard, but you've got this. Try breaking the problem into tiny pieces."
-  if (lower.includes('thanks')) return "Anytime! You're doing great work. ✨"
-  return "That's a great question! I'd suggest checking the roadmap or looking at the docs. Keep going!"
-}
+const sendMessage = async () => {
+  if (!newMessage.value.trim() || isTyping.value) return
 
-const sendMessage = () => {
-  if (!newMessage.value.trim()) return
+  const userText = newMessage.value
 
   messages.value.push({
-    text: newMessage.value,
+    text: userText,
     isUser: true,
     time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
   })
   
-  const userText = newMessage.value
   newMessage.value = ''
   scrollToBottom()
 
   isTyping.value = true
-  setTimeout(() => {
-    isTyping.value = false
+  
+  try {
+    const aiText = await getAiResponse(userText, localStorage.getItem('userName') || 'Learner')
+    const htmlResponse = marked.parse(aiText)
+    
     messages.value.push({
-      text: generateResponse(userText),
+      text: htmlResponse,
       isUser: false,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     })
+  } catch (error) {
+    messages.value.push({
+      text: "⚠️ Sorry, I ran into an error connecting to the API.",
+      isUser: false,
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    })
+  } finally {
+    isTyping.value = false
     scrollToBottom()
-  }, 1200)
+  }
 }
 </script>
 
@@ -254,4 +259,14 @@ const sendMessage = () => {
 /* Transitions */
 .slide-up-enter-active, .slide-up-leave-active { transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); }
 .slide-up-enter-from, .slide-up-leave-to { opacity: 0; transform: translateY(30px) scale(0.95); }
+
+/* Markdown Styles inside Bubble */
+.markdown-body :deep(p) { margin: 0 0 10px 0; }
+.markdown-body :deep(p:last-child) { margin-bottom: 0; }
+.markdown-body :deep(strong) { font-weight: 700; color: var(--accent-color); }
+.markdown-body :deep(ul), .markdown-body :deep(ol) { margin: 5px 0 10px 20px; padding: 0; }
+.markdown-body :deep(li) { margin-bottom: 5px; }
+.markdown-body :deep(code) { background: rgba(0,0,0,0.1); padding: 2px 5px; border-radius: 4px; font-family: monospace; font-size: 0.85em; }
+.markdown-body :deep(pre) { background: #1e1e1e; color: #fff; padding: 10px; border-radius: 8px; overflow-x: auto; margin: 10px 0; font-family: monospace; font-size: 0.85em; }
+.markdown-body :deep(pre code) { background: transparent; padding: 0; color: inherit; }
 </style>

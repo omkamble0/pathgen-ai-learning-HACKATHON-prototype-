@@ -45,59 +45,47 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
-import { AuthService } from '../AuthService.js'
+import { getLocalRoadmaps } from '../utils/cloudSync.js'
 
-// We will fetch real XP from Supabase later, but here is a placeholder
-const totalXP = ref(500) 
+const totalXP = ref(0)
 
-// Mock Badge Data
 const badges = ref([
-  {
-    title: "Initiation",
-    description: "Successfully created an Architect profile.",
-    icon: "⚡",
-    unlocked: true
-  },
-  {
-    title: "First Blood",
-    description: "Completed your first learning module.",
-    icon: "🎯",
-    unlocked: true
-  },
-  {
-    title: "Cloud Commander",
-    description: "Mastered cloud infrastructure and virtualization deployments.",
-    icon: "☁️",
-    unlocked: false
-  },
-  {
-    title: "Security Sentinel",
-    description: "Built an AI-driven intruder detection protocol.",
-    icon: "🛡️",
-    unlocked: false
-  },
-  {
-    title: "Frontend Virtuoso",
-    description: "Built a fully responsive, state-managed UI.",
-    icon: "🎨",
-    unlocked: false
-  },
-  {
-    title: "Database Architect",
-    description: "Successfully implemented Row-Level Security in Postgres.",
-    icon: "🗄️",
-    unlocked: true
-  }
+  { title: "Initiation", description: "Successfully initialized your learning directives.", icon: "⚡", unlocked: true },
+  { title: "First Blood", description: "Mastered your first verified concept.", icon: "🎯", unlocked: false },
+  { title: "Consistent Scholar", description: "Accumulated 500+ XP in curriculum progress.", icon: "🔥", unlocked: false },
+  { title: "Systems Architect", description: "Demonstrated multi-tier concept mastery (1,000+ XP).", icon: "🏛️", unlocked: false },
+  { title: "Security Sentinel", description: "Mastered threat modeling and cryptographic integrity.", icon: "🛡️", unlocked: false },
+  { title: "Cloud Commander", description: "Engineered scalable cloud and container infrastructure.", icon: "☁️", unlocked: false }
 ])
 
 const unlockedCount = computed(() => {
   return badges.value.filter(b => b.unlocked).length
 })
 
-onMounted(async () => {
-  // In the future, we will query Supabase here to check which modules the user has finished!
-  // const userProgress = await AuthService.getUserProgress()
-  // if (userProgress) totalXP.value = userProgress.xp
+onMounted(() => {
+  const roadmaps = getLocalRoadmaps() || {}
+  let calculatedXP = 0
+  let completedCount = 0
+
+  Object.values(roadmaps).forEach(course => {
+    course.roadmapData?.modules?.forEach(mod => {
+      if (mod.status === 'completed') {
+        calculatedXP += 100
+        completedCount++
+      }
+    })
+  })
+
+  totalXP.value = calculatedXP
+
+  badges.value = [
+    { title: "Initiation", description: "Successfully initialized your learning directives.", icon: "⚡", unlocked: true },
+    { title: "First Blood", description: "Mastered your first verified concept.", icon: "🎯", unlocked: completedCount >= 1 },
+    { title: "Consistent Scholar", description: "Accumulated 500+ XP in curriculum progress.", icon: "🔥", unlocked: calculatedXP >= 500 },
+    { title: "Systems Architect", description: "Demonstrated multi-tier concept mastery (1,000+ XP).", icon: "🏛️", unlocked: calculatedXP >= 1000 },
+    { title: "Security Sentinel", description: "Mastered threat modeling and cryptographic integrity.", icon: "🛡️", unlocked: calculatedXP >= 1500 },
+    { title: "Cloud Commander", description: "Engineered scalable cloud and container infrastructure.", icon: "☁️", unlocked: calculatedXP >= 2000 }
+  ]
 })
 </script>
 
