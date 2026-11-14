@@ -9,7 +9,6 @@
 [![Gemini](https://img.shields.io/badge/Google_Gemini-GenAI-8E75B2?style=flat&logo=google&logoColor=white)](https://ai.google.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-🌐 **Live Demo:** [https://omkamble0.github.io/pathgen-ai-learning-HACKATHON-prototype-/](https://omkamble0.github.io/pathgen-ai-learning-HACKATHON-prototype-/)
 
 ---
 
