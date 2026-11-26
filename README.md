@@ -1,4 +1,4 @@
-# ⚡ PathGen AI — Personalized Learning Path generator
+# ⚡ PathGen AI — Personalized Learning Path generator (prototype)
 
 > **An AI-native EdTech engineering platform that synthesizes prerequisite-grounded learning roadmaps, conducts simulated Staff-Engineer technical mock interviews, and audits job readiness.**
 
@@ -29,19 +29,13 @@ Most EdTech platforms suffer from one of two extremes:
 * Enter any natural-language target role (e.g., *"Fintech Systems Architect focusing on low-latency transactions and ACID compliance"*).
 * The synthesis engine parses your skill level, weekly bandwidth, and goals to build an end-to-end curriculum complete with an **Executive Strategic Brief**, target velocities, and a verified capstone milestone.
 
-### 2. 🧠 Multi-Perspective AI Copilot (`AiLessonCopilot.vue`)
-Learners can seamlessly shift mental models for any engineering topic:
-* **Intuitive Analogy:** Real-world metaphors (e.g., explaining Event Loops via commercial restaurant kitchens).
-* **Staff Engineer Lens:** Production failure modes, scale bottlenecks, CAP theorem trade-offs, and observability.
-* **15-Sec TL;DR:** High-density summary cards designed for rapid interview recall.
-
-### 3. 🔬 The Forge — 3-Tier Cognitive Gates (`ModuleView.vue`)
+### 2. 🔬 The Forge — 3-Tier Cognitive Gates (`ModuleView.vue`)
 Every concept is reinforced through a 3-stage validation pipeline:
 1. **Gate 01 — Concept Intel:** Theory, learning objectives, common misconceptions, and verified references.
 2. **Gate 02 — Interactive Lab (The Forge):** Browser-native interactive simulations and code challenges.
 3. **Gate 03 — Mastery Validation:** Cognitive adaptive quizzes and knowledge verification.
 
-### 4. 🔒 100% Offline-First Resilience (Zero-Config)
+### 3. 🔒 100% Offline-First Resilience (Zero-Config)
 * In hackathons, presentations, or interview demos, external API keys can run out of quota or fail.
 * All PathGen AI services feature dual-mode execution: they use the **Google Gemini API** when a key is present, and seamlessly fall back to **grounded heuristic models** when offline. Zero blank screens, zero broken states.
 
