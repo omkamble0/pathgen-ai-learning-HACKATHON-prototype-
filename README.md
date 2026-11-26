@@ -6,9 +6,7 @@
 [![Vue 3](https://img.shields.io/badge/Vue-3.5-4FC08D?style=flat&logo=vue.js&logoColor=white)](https://vuejs.org/)
 [![Vite](https://img.shields.io/badge/Vite-7.3-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Supabase](https://img.shields.io/badge/Supabase-Database-3ECF8E?style=flat&logo=supabase&logoColor=white)](https://supabase.com/)
-[![Gemini](https://img.shields.io/badge/Google_Gemini-GenAI-8E75B2?style=flat&logo=google&logoColor=white)](https://ai.google.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
 
 ---
 
@@ -23,21 +21,90 @@ Most EdTech platforms suffer from one of two extremes:
 
 ---
 
-## ✨ Core Features
+## 📸 Platform Walkthrough & Recruiter Showcase
 
-### 1. 🚀 Dynamic AI Path Synthesis (`AiPathEngine.js`)
-* Enter any natural-language target role (e.g., *"Fintech Systems Architect focusing on low-latency transactions and ACID compliance"*).
-* The synthesis engine parses your skill level, weekly bandwidth, and goals to build an end-to-end curriculum complete with an **Executive Strategic Brief**, target velocities, and a verified capstone milestone.
+### 1. 📊 Mission Control & Real-Time Analytics Dashboard
+![Mission Control Dashboard](docs/screenshots/01-dashboard-analytics.jpg)
+> **What Recruiters See At First Glance:**
+> * **Active Daily Directives:** Contextual daily missions directing learners straight into active topics without decision fatigue.
+> * **Multi-Domain Skill Mastery:** Quantified telemetry across Frontend, Backend, Security, and Cloud systems.
+> * **Velocity Tracking:** Weekly activity metrics and verified achievement badge unlocks.
 
-### 2. 🔬 The Forge — 3-Tier Cognitive Gates (`ModuleView.vue`)
-Every concept is reinforced through a 3-stage validation pipeline:
-1. **Gate 01 — Concept Intel:** Theory, learning objectives, common misconceptions, and verified references.
-2. **Gate 02 — Interactive Lab (The Forge):** Browser-native interactive simulations and code challenges.
-3. **Gate 03 — Mastery Validation:** Cognitive adaptive quizzes and knowledge verification.
+---
 
-### 3. 🔒 100% Offline-First Resilience (Zero-Config)
-* In hackathons, presentations, or interview demos, external API keys can run out of quota or fail.
-* All PathGen AI services feature dual-mode execution: they use the **Google Gemini API** when a key is present, and seamlessly fall back to **grounded heuristic models** when offline. Zero blank screens, zero broken states.
+### 2. 🗺️ Strict Topological Roadmap (Prerequisite DAG)
+![Topological Roadmap](docs/screenshots/02-topological-roadmap.jpg)
+> **What Recruiters See At First Glance:**
+> * **Deterministic Dependency Graph:** Phased, sequential topic nodes where advanced modules remain locked until prerequisites are cleared.
+> * **Zero Prerequisite Hallucination:** Eliminates confusion by ensuring foundational memory models precede numerical computing and machine learning.
+
+---
+
+### 3. 🎯 AI Copilot & Staff-Engineer Mock Interviewer
+![AI Mock Interviewer](docs/screenshots/03-ai-staff-interviewer.jpg)
+> **What Recruiters See At First Glance:**
+> * **4 Cognitive Perspective Lenses:** Toggle between *Standard Intel*, *Intuitive Analogy*, *Staff Engineer Model* (failure modes, CAP theorem), and *15-Sec TL;DR*.
+> * **Production Disaster Scenarios:** Live prompts simulating real-world high-concurrency failure modes and partition bottlenecks.
+> * **Staff Engineer Evaluation:** Assesses candidate trade-offs, architecture choices, and resilience mechanisms.
+
+---
+
+### 4. 🧭 Core Engineering Tracks & Diagnostic Survey
+| Verified Curriculum Tracks | Adaptive Diagnostic Survey |
+| :---: | :---: |
+| ![Verified Engineering Tracks](docs/screenshots/04-engineering-tracks.jpg) | ![Adaptive Diagnostic Survey](docs/screenshots/05-diagnostic-calibration.png) |
+> **What Recruiters See At First Glance:**
+> * **6 Production Tracks:** Full Stack Web, Python & AI Systems, Cybersecurity & Defense, Cloud & DevOps, Java Enterprise, and Network Infrastructure.
+> * **Dynamic Calibration:** Calibrates starting skill level, weekly bandwidth, and preferred delivery styles (hands-on code execution vs. deep system specs).
+
+---
+
+### 5. 📚 System Topology Briefings & Comparative Architecture
+| Deep Concept Briefing | Architectural Flow Diagrams |
+| :---: | :---: |
+| ![Concept Intel Briefing](docs/screenshots/06-concept-intel-briefing.jpg) | ![Protocol Diagrams & Matrix](docs/screenshots/07-architecture-diagrams.jpg) |
+> **What Recruiters See At First Glance:**
+> * **Specification-First Theory:** Grounded in official RFCs (RFC 9110, RFC 6455) and NIST security standards.
+> * **Interactive Visual Topologies:** Clear request/response cycles, physical packet routing flows, and technology comparison matrices.
+
+---
+
+### 6. 🔬 The Forge: In-Browser Interactive Labs & Code Execution
+| Live Token Injection Lab | Successful Test Assertion Output |
+| :---: | :---: |
+| ![The Forge Interactive Lab](docs/screenshots/08-the-forge-interactive-lab.png) | ![Forge Code Execution](docs/screenshots/09-forge-code-execution.png) |
+> **What Recruiters See At First Glance:**
+> * **V8 Sandbox Execution:** In-browser interactive terminal and code editor testing live protocol injections.
+> * **Real-Time Automated Testing:** Immediate assertion validation, syntax verification, and progressive hint revealers.
+
+---
+
+### 7. 🛡️ Knowledge Validation & Cognitive Remediation
+| Gate 03 Knowledge Validation | Detailed Remediation & Spec Review |
+| :---: | :---: |
+| ![Mastery Validation Quiz](docs/screenshots/10-mastery-validation-quiz.png) | ![Remediation Specification Review](docs/screenshots/11-remediation-spec-review.jpg) |
+> **What Recruiters See At First Glance:**
+> * **Adaptive Gatekeeping:** Enforces $\ge 60\%$ mastery threshold to advance to downstream prerequisites.
+> * **Specification Rationale Feedback:** Explains *why* answers are correct or incorrect citing RFC standards, with instant **"Ask AI Mentor Why I Failed"** deep remediation.
+
+---
+
+### 8. 🤖 Persistent Study Buddy (Contextual Socratic AI Mentor)
+![AI Study Buddy Mentor](docs/screenshots/12-ai-study-buddy-mentor.jpg)
+> **What Recruiters See At First Glance:**
+> * **Always-Available Engineering Tutor:** Floating AI co-pilot available across all views that inspects the learner's active topic, answers architecture questions, and suggests debugging strategies.
+
+---
+
+## ✨ Architectural Highlights Summary
+
+| Capability | Engineering Implementation | Recruiter Impact |
+| :--- | :--- | :--- |
+| **Topological Prerequisite Engine** | Directed Acyclic Graph (DAG) in `pathEngine.js` | Eliminates curriculum hallucinations |
+| **Generative Path Synthesis** | Multi-step prompt pipeline in `AiPathEngine.js` | Creates bespoke, role-specific roadmaps |
+| **Staff Mock Interview Panel** | Scenario generation & heuristic scoring in `AiInterviewCoach.js` | Prepares candidates for Tier-1 engineering interviews |
+| **In-Browser Code Sandbox** | Interactive DOM & protocol injector in `MinigameEngine.vue` | Delivers hands-on kinesthetic validation |
+| **Zero-Config Resilience** | Hybrid dual-mode (Gemini API + deterministic fallbacks) | 100% demo-proof with zero failure states |
 
 ---
 
@@ -72,6 +139,8 @@ pathgen-ai/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml            # Automated CI/CD pipeline for GitHub Pages
+├── docs/
+│   └── screenshots/              # High-resolution platform showcase images
 ├── personalized-roadmap/         # Main Vue 3 Application
 │   ├── public/                   # Static assets & icons
 │   ├── src/
@@ -137,8 +206,6 @@ pathgen-ai/
    npm run build
    ```
    Compiled assets will be output to `personalized-roadmap/dist/`.
-
----
 
 ---
 
