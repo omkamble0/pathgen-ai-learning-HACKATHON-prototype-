@@ -140,17 +140,6 @@ pathgen-ai/
 
 ---
 
-## 🔑 Configuration (Optional)
-
-The application works 100% out of the box in **Offline Demo Mode**. To enable live cloud sync and live Gemini AI models:
-
-* **Google Gemini API Key:** You can supply your API key in `localStorage.setItem('pathgen_gemini_key', 'YOUR_KEY')` or through the platform interface.
-* **Supabase Cloud Sync:** Add your Supabase credentials into `personalized-roadmap/.env`:
-  ```env
-  VITE_SUPABASE_URL=https://your-project.supabase.co
-  VITE_SUPABASE_ANON_KEY=your-anon-key
-  ```
-
 ---
 
 ## 📄 License
