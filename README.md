@@ -60,7 +60,6 @@ Every concept is reinforced through a 3-stage validation pipeline:
 * **Build Tool:** [Vite 7](https://vitejs.dev/) (Sub-second HMR & optimized production bundling)
 * **Routing:** [Vue Router 4](https://router.vuejs.org/) (HTML5 History Mode with automated GitHub Pages fallback)
 * **Database & Auth:** [Supabase](https://supabase.com/) (PostgreSQL cloud sync + LocalStorage demo fallback)
-* **AI / LLM Engine:** [Google Gemini API](https://ai.google.dev/) (`@google/generative-ai`) + Custom Deterministic Heuristic Engine
 * **Markdown Parsing:** [Marked](https://marked.js.org/)
 * **CI/CD:** GitHub Actions $\to$ Automated GitHub Pages deployment
 
